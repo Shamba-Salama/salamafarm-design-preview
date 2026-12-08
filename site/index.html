@@ -119,6 +119,7 @@ function backScan(){if(scanStageStack.length)history.back();else goBack('shop')}
 function go(page){if(page===current)return;routeStack.push(current);current=page;history.pushState({prototype:true,page},'',`#${page}`);render()}
 function goBack(fallback){if(routeStack.length||scanStageStack.length)history.back();else go(fallback)}
 window.addEventListener('popstate',()=>{if(current==='scan'&&scanStageStack.length){scanStage=scanStageStack.pop();render();return}current=routeStack.pop()||'shop';render()});
+window.addEventListener('hashchange',()=>{const page=location.hash.replace(/^#/,'').split('-')[0];if(page==='login'&&current!=='login'){current='login';render()}});
 function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
 render();
 </script>
